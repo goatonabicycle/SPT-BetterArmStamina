@@ -1,94 +1,58 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.1</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <RunPostBuildEvent>Always</RunPostBuildEvent>
+    <Version>2.0.0</Version>
     <AssemblyName>BetterArmStamina</AssemblyName>
     <RootNamespace>BetterArmStamina</RootNamespace>
+    <!-- SPT install root. Override with: dotnet build -p:SPTPath=C:\SPT -->
+    <SPTPath Condition="'$(SPTPath)' == ''">$(MSBuildProjectDirectory)\..\..</SPTPath>
   </PropertyGroup>
 
+  <!-- The game supplies every reference at runtime, so none are copied to the output. -->
+  <ItemDefinitionGroup>
+    <Reference>
+      <Private>false</Private>
+    </Reference>
+  </ItemDefinitionGroup>
+
   <ItemGroup>
-    <Reference Include="PhysicsModule">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
-    </Reference>
-    <Reference Include="0Harmony">
-        <HintPath>..\..\BepInEx\core\0Harmony.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-common">
-        <HintPath>..\..\BepInEx\plugins\spt\spt-common.dll</HintPath>
-    </Reference>
-    <Reference Include="spt-reflection">
-        <HintPath>..\..\BepInEx\plugins\spt\spt-reflection.dll</HintPath>
+    <Reference Include="Comfort">
+        <HintPath>$(SPTPath)\BepInEx\interop\Comfort.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\Assembly-CSharp.dll</HintPath>
+        <HintPath>$(SPTPath)\BepInEx\interop\Assembly-CSharp.dll</HintPath>
     </Reference>
-    <Reference Include="BepInEx">
-        <HintPath>..\..\BepInEx\core\BepInEx.dll</HintPath>
+    <Reference Include="BepInEx.Core">
+        <HintPath>$(SPTPath)\BepInEx\core\BepInEx.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Comfort">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\Comfort.dll</HintPath>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+        <HintPath>$(SPTPath)\BepInEx\core\BepInEx.Unity.IL2CPP.dll</HintPath>
     </Reference>
-    <Reference Include="Comfort.Unity, Version=1.0.0.4, Culture=neutral, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\Comfort.Unity.dll</HintPath>
+    <Reference Include="BepInEx.Unity.Common">
+        <HintPath>$(SPTPath)\BepInEx\core\BepInEx.Unity.Common.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Il2CppInterop.Runtime">
+        <HintPath>$(SPTPath)\BepInEx\core\Il2CppInterop.Runtime.dll</HintPath>
     </Reference>
-    <Reference Include="Sirenix.Serialization, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\Sirenix.Serialization.dll</HintPath>
+    <Reference Include="Il2CppInterop.Common">
+        <HintPath>$(SPTPath)\BepInEx\core\Il2CppInterop.Common.dll</HintPath>
     </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Xml" />
-    <Reference Include="Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\Unity.TextMeshPro.dll</HintPath>
+    <Reference Include="Il2Cppmscorlib">
+        <HintPath>$(SPTPath)\BepInEx\interop\Il2Cppmscorlib.dll</HintPath>
     </Reference>
-    <Reference Include="UnityEngine">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.AssetBundleModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.AssetBundleModule.dll</HintPath>
+    <Reference Include="Il2CppSystem">
+        <HintPath>$(SPTPath)\BepInEx\interop\Il2CppSystem.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.IMGUIModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UI, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-        <SpecificVersion>False</SpecificVersion>
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.UI.dll</HintPath>
-    </Reference>
-    <Reference Include="AnimationSystem.Types">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\AnimationSystem.Types.dll</HintPath>
-    </Reference>
-    <Reference Include="UnityEngine.UIModule">
-        <HintPath>..\..\EscapeFromTarkov_Data\Managed\UnityEngine.UIModule.dll</HintPath>
+        <HintPath>$(SPTPath)\BepInEx\interop\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
 </ItemGroup>
 
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="copy &quot;$(TargetPath)&quot; &quot;$(ProjectDir)\..\..\BepInEx\plugins\$(TargetFileName)&quot;" />
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="Exists('$(SPTPath)\BepInEx\plugins')">
+    <Exec Command="copy &quot;$(TargetPath)&quot; &quot;$(SPTPath)\BepInEx\plugins\$(TargetFileName)&quot;" />
   </Target>
 
 </Project>
